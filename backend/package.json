@@ -1,7 +1,7 @@
 {
   "name": "claims-management-backend",
   "version": "1.0.0",
-  "description": "Stateless Claims Management System backend - in-memory data structures (Numiqers Lumiq Story 1)",
+  "description": "Claims Management System backend - in-memory or MongoDB-backed persistence, switchable via USE_DB (Numiqers Lumiq Story 2)",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
@@ -13,6 +13,7 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "joi": "^17.13.3",
+    "mongoose": "^8.5.1",
     "uuid": "^9.0.1"
   },
   "devDependencies": {

@@ -1,10 +1,14 @@
-// Stateless build — always backed by in-memory data structures.
-// (This is the same seam the full project uses to later swap in a
-// database-backed repository without touching controllers/routes.)
-const policyholderRepo = require("./inMemory/policyholderRepo");
-const policyRepo = require("./inMemory/policyRepo");
-const claimRepo = require("./inMemory/claimRepo");
+// Repository seam: controllers/routes only ever import from here and never
+// know or care whether records live in memory or in MongoDB. Toggle with
+// the USE_DB env var (see .env.example).
+const useDb = String(process.env.USE_DB).toLowerCase() === "true";
 
-const useDb = false;
+const policyholderRepo = useDb
+  ? require("./mongo/policyholderRepo")
+  : require("./inMemory/policyholderRepo");
+
+const policyRepo = useDb ? require("./mongo/policyRepo") : require("./inMemory/policyRepo");
+
+const claimRepo = useDb ? require("./mongo/claimRepo") : require("./inMemory/claimRepo");
 
 module.exports = { policyholderRepo, policyRepo, claimRepo, useDb };
