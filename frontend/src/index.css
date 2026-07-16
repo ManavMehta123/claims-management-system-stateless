@@ -1,0 +1,119 @@
+:root {
+  --primary: #ee5a2b;
+  --primary-dark: #c9491f;
+  --dark: #1c1c1c;
+  --bg: #f6f7f9;
+  --border: #e2e4e8;
+  --text: #26282b;
+  --muted: #6b7076;
+  --danger: #d64545;
+  --success: #2e9e5b;
+  font-family: "Segoe UI", Roboto, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+.topbar {
+  background: var(--dark);
+  color: white;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+
+.nav { display: flex; gap: 4px; }
+.nav a {
+  color: #d7d9dc;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav a.active, .nav a:hover { background: #303030; color: white; }
+
+.status-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #444;
+  color: #ccc;
+}
+.status-pill.stateful { border-color: var(--success); color: #7fdba0; }
+.status-pill.stateless { border-color: #d0a24c; color: #eec97f; }
+
+.content { flex: 1; padding: 28px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.page-header h1 { font-size: 22px; margin: 0; }
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:hover td { background: #fafbfc; }
+
+.btn {
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: white; border: 1px solid var(--border); color: var(--text); }
+.btn-danger { background: white; border: 1px solid var(--danger); color: var(--danger); }
+.btn-danger:hover { background: #fdeaea; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+.form-field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal { background: white; border-radius: 10px; padding: 24px; width: 560px; max-width: 92vw; max-height: 88vh; overflow-y: auto; }
+.modal h2 { margin-top: 0; font-size: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+.badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-active, .badge-approved { background: #e5f6ec; color: var(--success); }
+.badge-pending { background: #fff4e0; color: #b3791a; }
+.badge-rejected, .badge-cancelled { background: #fdeaea; color: var(--danger); }
+.badge-expired { background: #eee; color: var(--muted); }
+
+.alert { padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+.alert-error { background: #fdeaea; color: var(--danger); border: 1px solid #f3c6c6; }
+.alert-info { background: #eaf2fd; color: #235ea6; border: 1px solid #c9dcf3; }
+
+.muted { color: var(--muted); font-size: 13px; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
